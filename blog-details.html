@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>blogs details</title>
+  <script src="https://kit.fontawesome.com/your-kit.js" crossorigin="anonymous"></script>
+  <!-- Add this inside <head> before style.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+
+
+  <style>
+    /* ====== Reset & Base ====== */
+    :root{
+      --accent:#ff6a15;
+      --muted:#f6f6fb;
+      --text:#222;
+      --sub:#777;
+      --card-bg:#fff;
+      --container-max:1150px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      background:#fafafa;
+      color:var(--text);
+      line-height:1.6;
+      margin:0;
+      padding:30px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--container-max);
+      margin:20px auto;
+      display:grid;
+      grid-template-columns: 2fr 1fr;
+      gap:30px;
+      align-items:start;
+    }
+
+    /* ====== MAIN ARTICLE ====== */
+    .post-card{
+      background:var(--card-bg);
+      border-radius:6px;
+      box-shadow:0 8px 24px rgba(23,23,23,0.05);
+      overflow:hidden;
+    }
+
+    .post-media{
+      position:relative;
+    }
+    .post-media img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    .date-badge{
+      position:absolute;
+      left:22px;
+      /* top:22px; */
+      bottom: 10px;
+      background:var(--accent);
+      color:#fff;
+      width:58px;
+      height:58px;
+      border-radius:6px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      font-weight:700;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    }
+    .date-badge span{font-size:13px}
+    .date-badge small{font-size:11px;opacity:0.95}
+
+    .post-body{
+      padding:26px;
+    }
+
+    .post-title{
+      font-size:20px;
+      margin:0 0 12px 0;
+      color:#0f1720;
+      font-weight:700;
+    }
+
+    .post-meta{
+      color:var(--sub);
+      font-size:13px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+    .post-meta i{opacity:0.6}
+
+    .excerpt{
+      color:#555;
+      margin-bottom:18px;
+    }
+
+    .post-content p{margin-bottom:16px;color:#444}
+    .post-content blockquote{
+      border-left:4px solid #e6e6ec;
+      background:#fbfbfd;
+      padding:18px;
+      color:#666;
+      margin:22px 0;
+      font-style:italic;
+      border-radius:4px;
+    }
+
+    hr.sep{border:0;height:1px;background:#eee;margin:28px 0}
+
+    /* Prev / Next row */
+    .nav-posts{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      margin:22px 0 30px;
+      align-items:center;
+    }
+    .nav-item{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      color:#333;
+      text-decoration:none;
+      width:48%;
+    }
+    .nav-item img{width:64px;height:64px;border-radius:6px;object-fit:cover}
+    .nav-item .nav-text{font-size:14px}
+    .nav-item .nav-title{font-weight:700;font-size:13px;color:#111}
+
+    /* Author box */
+    .author{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      padding:18px;
+      background:linear-gradient(180deg,#fbfbfd,#fff);
+      border-radius:6px;
+      border:1px solid #f1f1f6;
+      margin-bottom:26px;
+    }
+    .author img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+    .author .a-info h4{margin:0 0 6px;font-size:15px}
+    .author .a-info p{margin:0;color:#555;font-size:14px}
+
+    /* Likes line */
+    .likes{
+      color:var(--sub);
+      margin-bottom:18px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    /* COMMENTS */
+    .comments{
+      margin-top:28px;
+    }
+    .comments h4{margin-bottom:14px;font-size:16px}
+    .comment{
+      display:flex;
+      gap:16px;
+      margin-bottom:18px;
+      align-items:flex-start;
+    }
+    .comment img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+    .comment .c-body{flex:1}
+    .comment .c-body p{margin:0 0 8px;color:#444}
+    .comment .c-meta{font-size:13px;color:var(--sub);display:flex;gap:14px;align-items:center}
+    .comment .reply{margin-left:auto;color:var(--sub);font-size:13px}
+
+    /* Comment form */
+    .reply-form{
+      margin-top:22px;
+    }
+    .reply-form textarea{
+      width:100%;
+      min-height:140px;
+      border:1px solid #e7e7ee;
+      padding:14px;
+      resize:vertical;
+      border-radius:4px;
+      font-size:14px;
+    }
+    .reply-form .row{display:flex;gap:12px;margin-top:12px}
+    .reply-form input{
+      flex:1;border:1px solid #e7e7ee;padding:10px;border-radius:4px;font-size:14px
+    }
+    .reply-form .submit{
+      display:inline-block;
+      margin-top:14px;
+      background:transparent;
+      border:1px solid var(--accent);
+      color:var(--accent);
+      padding:12px 18px;border-radius:4px;font-weight:700;
+      cursor:pointer;
+      letter-spacing:1px;
+    }
+    .reply-form .submit:hover{background:var(--accent);color:#fff}
+
+    /* ====== SIDEBAR ====== */
+    .sidebar{display:flex;flex-direction:column;gap:20px}
+    .widget{
+      background:var(--card-bg);
+      padding:18px;border-radius:6px;border:1px solid #f2f2f7;
+      box-shadow:0 8px 20px rgba(23,23,23,0.03)
+    }
+    .search {
+      display:flex; gap:8px;
+      align-items:center;
+    }
+    .search input{flex:1;padding:11px;border:1px solid #eee;border-radius:4px}
+    .search button{
+      background:var(--accent);border:none;color:#fff;padding:10px 12px;border-radius:4px;cursor:pointer
+    }
+
+    .widget h5{margin:0 0 12px 0;font-size:15px;color:#111;border-bottom:1px solid #f5f5fb;padding-bottom:8px}
+
+    .categories li, .recent li{list-style:none;padding:10px 0;border-bottom:1px solid #f3f3f7;color:#555;font-size:14px}
+    .categories li:last-child, .recent li:last-child{border-bottom:0}
+
+    .recent .r-item{display:flex;gap:10px;align-items:center}
+    .recent .r-item img{width:54px;height:54px;object-fit:cover;border-radius:4px}
+    .tag-clouds{display:flex;flex-wrap:wrap;gap:8px}
+    .tag-clouds span{padding:7px 10px;background:#fafafa;border:1px solid #eee;border-radius:4px;font-size:13px;color:#666}
+
+    .insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .insta-grid img{width:100%;height:64px;object-fit:cover;border-radius:4px}
+
+    .newsletter input{width:100%;padding:10px;border:1px solid #eee;border-radius:4px;margin-bottom:10px}
+    .newsletter button{width:100%;padding:11px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:4px;font-weight:700;cursor:pointer}
+
+    /* ====== UTILITIES ====== */
+    .text-muted{color:var(--sub);font-size:13px}
+    .small{font-size:13px;color:var(--sub)}
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width:1100px){
+      body{padding:22px}
+      .wrap{grid-template-columns:1fr 340px;gap:20px}
+    }
+
+    @media (max-width:880px){
+      .wrap{grid-template-columns:1fr;gap:18px;padding-bottom:40px}
+      .post-body{padding:20px}
+    }
+
+    @media (max-width:520px){
+      body{padding:14px}
+      .date-badge{left:14px;top:14px;width:50px;height:50px}
+      .post-title{font-size:18px}
+      .author img{width:56px;height:56px}
+      .nav-item img{width:54px;height:54px}
+    }
+
+    /* small nice hover effects */
+    .post-media img{transition:transform .4s ease}
+    .post-media:hover img{transform:scale(1.02)}
+    .nav-item:hover .nav-title{text-decoration:underline}
+    .tag-clouds span:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  background: #0c1c2c;
+  color: #ccc;
+  padding: 20px 40px;
+  font-size: 16px;
+}
+
+.topbar .contact-info span {
+  margin-right: 20px;
+}
+
+.topbar .social-icons i {
+  margin-left: 10px;
+  color: #ff5a00;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #19232f;
+  padding: 40px 90px;
+  position: static;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 50px;
+}
+
+.logo img {
+  height: 70px;
+  margin-right: 10px;
+}
+
+/* Navbar */
+.navbar ul {
+  display: flex;
+  list-style: none;
+}
+
+.navbar ul li {
+  margin: 0 15px;
+  position: relative;
+}
+
+.navbar ul li a {
+  color: #fff;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+.navbar ul li .dropdown-menu {
+ display: none;
+  position: absolute;
+  border-top: 5px solid chocolate;
+  top: 100%;
+  background: #fff;
+  color: #333;
+  list-style: none;
+  padding: 20px;
+  overflow: hidden;
+   width: 220px;         /* Set your desired width */
+  min-width: 180px;     /* Optional: minimum width */
+  font-size: 0.95rem;
+  z-index: 1002;
+}
+
+.navbar ul li:hover .dropdown-menu {
+  display: block;
+}
+
+.navbar ul li .dropdown-menu li a {
+  color: #333;
+}
+
+/* Contact Button */
+.btn-contact {
+  background: #ff5a00;
+  padding: 16px 35px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 1.4rem;
+}
+
+/* Menu Toggle (Mobile) */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* ====== RESPONSIVE STYLES ====== */
+
+/* Large Devices (≥1200px) */
+@media (min-width: 1200px) {
+  header {
+    padding: 40px 90px;
+    width: 100%;
+  }
+  .btn-contact{
+    padding: 16px 35px;
+    font-size: 1.4rem;
+  }
+}
+
+/* Medium Devices (768px – 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
+  header {
+    padding: 30px 50px;
+  }
+
+  .logo {
+    font-size: 40px;
+  }
+
+  .logo img {
+    height: 55px;
+  }
+  .menu-toggle button {
+    color: white;
+    background-color: #111;
+    font-size: 18px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    text-decoration: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    float: right;
+  }
+  .btn-contact {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+  }
+
+  .navbar ul li a {
+    font-size: 1.1rem;
+  }
+}
+
+/* Small Devices (≤767px) */
+@media (max-width: 767px) {
+  /* Hide Topbar */
+  .topbar {
+    display: none;
+  }
+
+  /* Stack header */
+  header {
+    border: 2px solid red;
+    display: block;
+    padding: 20px 30px;
+  }
+
+  /* Show mobile menu button */
+  .menu-toggle {
+    display: block;
+    /* border: 2px solid blue; */
+    background-color: gray;
+    padding: 5px;
+    border-radius: 5px;
+    float: inline-end;
+    width: 100%;
+    margin-top:5px;
+    z-index: 1001;
+  }
+  .menu-toggle button {
+    color: white;
+    background-color: #111;
+    font-size: 18px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    text-decoration: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    float: right;
+    opacity: 100;
+  }
+
+
+  /* Navbar hidden by default */
+  .navbar ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #19232f;
+    padding: 20px 0;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  /* Show navbar when active */
+  .navbar ul.active {
+    display: flex;
+    top: 115px;
+    /* border: 2px solid green; */
+    width: 100%;
+    padding: 20px 0;
+    background-color:gray;
+    border-radius: 5px;
+    opacity: 100;
+    z-index: 1000;
+  }
+
+  .navbar ul li {
+    margin: 15px 0;
+  }
+
+  /* Hide contact button on small screens */
+  .btn-contact {
+    display: none;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .logo img {
+    height: 45px;
+  }
+}
+/* hero */
+/* ========== HERO SECTION ========== */
+.hero {
+  background: url('./assets/about.jpg.webp') no-repeat center center/cover;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: #fff;
+  position: relative;
+}
+
+/* Overlay for visibility */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+/* Bottom gradient */
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(to top, #111, transparent);
+  z-index: 1;
+}
+
+/* Content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 50px 8%;
+  max-width: 1200px;
+}
+
+.hero-content h2 {
+  font-size: clamp(28px, 6vw, 60px);
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.hero-content h1 {
+  font-size: clamp(16px, 3.5vw, 22px);
+  font-weight: 500;
+  color: #f15a29;
+  letter-spacing: 1px;
+}
+
+.hero-content h1 span {
+  font-size: clamp(18px, 4vw, 28px);
+  color: #f15a29;
+  margin-right: 12px;
+  display: inline-block;
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+
+/* Large Tablets */
+@media (max-width: 1024px) {
+  .hero {
+    height: 60vh;
+  }
+  .hero-content {
+    padding: 40px 5%;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .hero {
+    height: 55vh;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .hero-content {
+    padding: 30px 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .hero {
+    height: 50vh;
+    width: 100%;
+
+
+  }
+  .hero-content {
+    padding: 20px 15px;
+  }
+  .hero-content h1 {
+    font-size: clamp(14px, 5vw, 18px);
+  }
+  .hero-content h2 {
+    font-size: clamp(20px, 8vw, 28px);
+  }
+}
+
+    /* .................footer............. */
+        /* Footer Wrapper */
+    footer {
+      background: #0b0e17;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Zig-zag animated stripe */
+    .footer-top-bar {
+      width: 200%;
+      height: 40px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #222,
+        #222 10px,
+        #0b0e17 10px,
+        #0b0e17 20px
+      );
+      position: absolute;
+      top: 0;
+      left: 0;
+      animation: moveStripe 20s linear infinite;
+    }
+
+    @keyframes moveStripe {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Footer Content */
+    .footer-content {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 20px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-logo h2 {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+    }
+
+    .footer-logo h2 span {
+      margin-left: 10px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .footer-logo p {
+      font-size: 20px;
+      font-weight: 400;
+      color: #bbb;
+      line-height: 1.6;
+    }
+
+    .footer-links h3,
+    .footer-contact h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links ul li a {
+      text-decoration: none;
+      color: #bbb;
+      font-size: 22px;
+      transition: color 0.3s;
+    }
+
+    .footer-links ul li a:hover {
+      color: #f15a29;
+    }
+
+    .footer-contact p {
+      font-size: 18px;
+      color: #bbb;
+      margin-bottom: 8px;
+    }
+
+    .footer-contact strong {
+      color: #fff;
+    }
+
+    /* Newsletter */
+    .footer-newsletter {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-newsletter input {
+      padding: 10px;
+      border: none;
+      outline: none;
+      background: #1a1d27;
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .footer-newsletter button {
+      padding: 10px;
+      border: none;
+      background: #f15a29;
+      color: #fff;
+      font-weight: bold;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .footer-newsletter button:hover {
+      background: #d14c22;
+    }
+
+    /* Bottom bar */
+    .footer-bottom {
+      text-align: center;
+      padding: 15px;
+      border-top: 1px solid #222;
+      font-size: 18px;
+      color: #aaa;
+    }
+
+    .footer-bottom span {
+      color: #f15a29;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .footer-content {
+        text-align: center;
+      }
+
+      .footer-newsletter {
+        align-items: center;
+      }
+
+      .footer-newsletter input,
+      .footer-newsletter button {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+</style>
+</head>
+<body>
+    
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="contact-info">
+      <span>+ (123) 1234-567-8901</span>
+      <span>info@domain.com</span>
+      <span>Mon - Sat 8:00 - 17:30, Sunday - CLOSED</span>
+    </div>
+    <div class="social-icons">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-linkedin-in"></i>
+      <i class="fab fa-google-plus-g"></i>
+    </div>
+  </div>
+
+   
+ <!-- Navbar -->
+  <header>
+    <div class="logo">
+      <img src="./assets/logo.png.webp" alt="Construction Logo">
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <ul>
+        <li><a href="./indexx.html">Home</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./projects.html">Projects</a></li>
+        <li><a href="./services.html">Services</a></li>
+        <li class="dropdown">
+          <a href="./blog.html">Blog</a>
+          <ul class="dropdown-menu">
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./blog-details.html">Blog Details</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Pages</a>
+            <ul class="dropdown-menu">
+            <li><a href="./pElements.html">ELEMENTS</a></li>
+            <li><a href="./sub-project.html">PROJECTS Details</a></li>
+            <li><a href="./sub-services.html">SERVICES Details</a></li>
+          </ul></li>
+        
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a href="./contact.html" class="btn-contact">Contact Now</a>
+    <div class="menu-toggle" id="menu-toggle"><button>menu ☰</button></div>
+  </header> 
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      
+      <h2>BLOG DETAILS</h2>
+      <h1><span>________</span>HOME &nbsp;/ PRODUCT</h1>
+      
+    </div>
+  </section>
+  <section class="container">
+    
+
+  <main class="wrap">
+
+    <!-- ===== MAIN POST COLUMN ===== -->
+    <article>
+      <div class="post-card">
+        <div class="post-media">
+          <!-- placeholder image, replace with your actual images -->
+          <img src="./assets/single_blog_1.png.webp" alt="Featured image">
+          <div class="date-badge">
+            <span>15</span>
+            <small>Jan</small>
+          </div>
+        </div>
+
+        <div class="post-body">
+          <h1 class="post-title">Second divided from form fish beast made every of seas all gathered us saying he our</h1>
+
+          <div class="post-meta">
+            <span class="small">👤 <strong>Travel, Lifestyle</strong></span>
+            <span class="small">|</span>
+            <span class="small">💬 03 Comments</span>
+          </div>
+
+          <p class="excerpt">MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price.</p>
+
+          <div class="post-content">
+            <p>MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price. However, who has the willpower to actually sit through a self-imposed MCSE training.</p>
+
+            <blockquote>MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price.</blockquote>
+
+            <p>MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price. However, who has the willpower to actually sit through a self-imposed MCSE training.</p>
+            <p>MCSE boot camps have its supporters and its detractors. Some people do not understand why you should have to spend money on boot camp when you can get the MCSE study materials yourself at a fraction of the camp price. However, who has the willpower to actually sit through a self-imposed MCSE training.</p>
+          </div>
+
+          <hr class="sep">
+
+          <!-- likes -->
+          <div class="likes">❤ Lily and 4 people like this</div>
+
+          <!-- prev/next -->
+          <div class="nav-posts">
+            <a href="#" class="nav-item" aria-label="Previous post">
+              <img src="https://picsum.photos/120/120?random=201" alt="">
+              <div class="nav-text">
+                <div class="small">Prev Post</div>
+                <div class="nav-title">Space The Final Frontier</div>
+              </div>
+            </a>
+
+            <a href="#" class="nav-item" aria-label="Next post" style="justify-content:flex-end;text-align:right">
+              <div class="nav-text">
+                <div class="small">Next Post</div>
+                <div class="nav-title">Telescopes 101</div>
+              </div>
+              <img src="https://picsum.photos/120/120?random=202" alt="">
+            </a>
+          </div>
+
+          <!-- author -->
+          <div class="author">
+            <img src="https://i.pravatar.cc/100?img=5" alt="Author">
+            <div class="a-info">
+              <h4>Harvard milan</h4>
+              <p>Second divided from form fish beast made. Every of seas all gathered use saying you're, he our dominion town Second divided from.</p>
+            </div>
+          </div>
+
+          <!-- comments -->
+          <section class="comments">
+            <h4>05 Comments</h4>
+
+            <div class="comment">
+              <img src="https://i.pravatar.cc/100?img=32" alt="">
+              <div class="c-body">
+                <p>Multiply sea night grass fourth day sea lesser rule open subdue female fill which them Blessed, give fill lesser bearing multiply sea night grass fourth day sea lesser</p>
+                <div class="c-meta"><strong>Emilly Blunt</strong> &nbsp;·&nbsp; <span class="small">December 4, 2017 at 3:12 pm</span> <span class="reply">REPLY</span></div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img src="https://i.pravatar.cc/100?img=12" alt="">
+              <div class="c-body">
+                <p>Multiply sea night grass fourth day sea lesser rule open subdue female fill which them Blessed, give fill lesser bearing multiply sea night grass fourth day sea lesser</p>
+                <div class="c-meta"><strong>Emilly Blunt</strong> &nbsp;·&nbsp; <span class="small">December 4, 2017 at 3:12 pm</span> <span class="reply">REPLY</span></div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img src="https://i.pravatar.cc/100?img=45" alt="">
+              <div class="c-body">
+                <p>Multiply sea night grass fourth day sea lesser rule open subdue female fill which them Blessed, give fill lesser bearing multiply sea night grass fourth day sea lesser</p>
+                <div class="c-meta"><strong>Emilly Blunt</strong> &nbsp;·&nbsp; <span class="small">December 4, 2017 at 3:12 pm</span> <span class="reply">REPLY</span></div>
+              </div>
+            </div>
+
+            <!-- Reply form -->
+            <div class="reply-form">
+              <h4>Leave a Reply</h4>
+              <form onsubmit="event.preventDefault(); alert('Thanks — this is a demo form.')" >
+                <textarea placeholder="Write Comment" required></textarea>
+                <div class="row">
+                  <input type="text" placeholder="Name" required>
+                  <input type="email" placeholder="Email" required>
+                </div>
+                <input type="text" placeholder="Website (optional)" style="margin-top:12px">
+                <button class="submit" type="submit">SEND MESSAGE</button>
+              </form>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" aria-label="Sidebar widgets">
+      <!-- Search -->
+      <div class="widget">
+        <div class="search">
+          <input type="text" placeholder="Search Keyword">
+          <button aria-label="search">🔍</button>
+        </div>
+        <div style="margin-top:12px">
+          <button style="width:100%;padding:12px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:4px;font-weight:700;letter-spacing:2px">SEARCH</button>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="widget">
+        <h5>Category</h5>
+        <ul class="categories">
+          <li>Restaurant food (37)</li>
+          <li>Travel news (10)</li>
+          <li>Modern technology (03)</li>
+          <li>Product (11)</li>
+          <li>Inspiration(21)</li>
+          <li>Health Care (21)</li>
+        </ul>
+      </div>
+
+      <!-- Recent posts -->
+      <div class="widget">
+        <h5>Recent Post</h5>
+        <ul class="recent">
+          <li class="r-item"><img src="https://picsum.photos/80/80?random=21" alt=""><div><strong>From life was you fish...</strong><div class="small">January 12, 2019</div></div></li>
+          <li class="r-item"><img src="https://picsum.photos/80/80?random=22" alt=""><div><strong>The Amazing Hubble</strong><div class="small">02 Hours ago</div></div></li>
+          <li class="r-item"><img src="https://picsum.photos/80/80?random=23" alt=""><div><strong>Astronomy Or Astrology</strong><div class="small">03 Hours ago</div></div></li>
+          <li class="r-item"><img src="https://picsum.photos/80/80?random=24" alt=""><div><strong>Asteroids telescope</strong><div class="small">01 Hours ago</div></div></li>
+        </ul>
+      </div>
+
+      <!-- Tag clouds -->
+      <div class="widget">
+        <h5>Tag Clouds</h5>
+        <div class="tag-clouds">
+          <span>project</span><span>love</span><span>technology</span><span>travel</span>
+          <span>restaurant</span><span>life style</span><span>design</span><span>illustration</span>
+        </div>
+      </div>
+
+      <!-- Instagram -->
+      <div class="widget">
+        <h5>Instagram Feeds</h5>
+        <div class="insta-grid">
+          <img src="https://picsum.photos/120/120?random=31" alt=""><img src="https://picsum.photos/120/120?random=32" alt=""><img src="https://picsum.photos/120/120?random=33" alt="">
+          <img src="https://picsum.photos/120/120?random=34" alt=""><img src="https://picsum.photos/120/120?random=35" alt=""><img src="https://picsum.photos/120/120?random=36" alt="">
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="widget newsletter">
+        <h5>Newsletter</h5>
+        <input type="email" placeholder="Enter email">
+        <button>SUBSCRIBE</button>
+      </div>
+    </aside>
+
+  </main>
+  
+<!-- footer -->
+  <footer>
+    <div class="footer-top-bar"></div>
+
+    <div class="footer-content">
+      <!-- Logo Section -->
+      <div class="footer-logo">
+        <h2>
+          <!-- Replace with your logo -->
+          <span>Construction</span>
+        </h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p>198 West 21th Street, Suite 721<br> New York, NY 10010</p>
+        <p><strong>Phone:</strong> +95 (0) 123 456 789</p>
+        <p><strong>Cell:</strong> +95 (0) 123 456 789</p>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="footer-newsletter">
+        <input type="email" placeholder="Email Address">
+        <button>SIGN UP</button>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+      Copyright ©2025 All rights reserved | This template is made with <span>❤</span> by Colorlib
+    </div>
+  </footer>
+
+  <script>
+    // small JS to demonstrate "reply" click focusing on reply form
+    document.querySelectorAll('.comment .reply').forEach(el=>{
+      el.addEventListener('click', ()=> {
+        const ta = document.querySelector('.reply-form textarea');
+        ta.focus();
+        window.scrollTo({top: ta.getBoundingClientRect().top + window.scrollY - 100, behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
